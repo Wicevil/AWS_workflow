@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pl">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Chmura - portfolio</title>
+        <style>
+        body { 
+            font-family: sans-serif; 
+            text-align: center; margin-top: 
+            50px; background-color: #f0f2f5; 
+        }
+        .card { 
+            background: white; 
+            padding: 20px; border-radius: 8px; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
+            display: inline-block;
+        }
+        h1 { 
+            color: #d35400; 
+        }
+        button { 
+            padding: 10px 20px; 
+            font-size: 16px; 
+            cursor: pointer; 
+            background-color: #232f3e; 
+            color: white; 
+            border: none; 
+            border-radius: 4px; }
+        button:hover { 
+            background-color: #3e4e61; 
+        }
+        #result { 
+            margin-top: 20px; 
+            font-weight: bold; 
+            color: #333; 
+        }
+        </style>
+    </head>
+    <body>
+        <div class="card">
+        <h1>AWS Cloud Portfolio</h1>
+        <p>Kliknij, aby pobrać dane z serwera EC2</p>
+        <button onclick="getData()">Pobierz dane z Backend</button>
+        <div id="result">...</div>
+    </div>
+
+    <script>
+        async function getData() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerText = "Ładowanie...";
+            
+            try {
+                const apiUrl = 'http://51.20.133.105:5000/api/info'; 
+                
+                const response = await fetch(apiUrl);
+                const data = await response.json();
+                
+                resultDiv.innerHTML = `
+                    <p>Wiadomość: ${data.message}</p>
+                    <p>Serwer ID: ${data.server}</p>
+                    <p>Status: <span style="color:green">${data.status}</span></p>
+                `;
+            } catch (error) {
+                console.error(error);
+                resultDiv.innerText = "Błąd połączenia z API (sprawdź konsolę F12)";
+                resultDiv.style.color = "red";
+            }
+        }
+    </script>
+    </body>
+</html>
