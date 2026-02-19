@@ -57,9 +57,9 @@
                 const data = await response.json();
                 
                 resultDiv.innerHTML = `
-                    <p>Wiadomość: ${data.message}</p>
-                    <p>Serwer ID: ${data.server}</p>
-                    <p>Status: <span style="color:green">${data.status}</span></p>
+                    <p>Wiadomość: $${data.message}</p>
+                    <p>Serwer ID: $${data.server}</p>
+                    <p>Status: <span style="color:green">$${data.status}</span></p>
                 `;
             } catch (error) {
                 console.error(error);
