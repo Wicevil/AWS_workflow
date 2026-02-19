@@ -38,4 +38,4 @@ deploy_infrastructure:
     - terraform plan
     - terraform apply -auto-approve
   only:
-    main
+    - main
