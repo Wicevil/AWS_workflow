@@ -6,6 +6,7 @@ services:
 stages:
   - build
   - deploy
+  - destroy
 
 variables:
   DOCKER_DRIVER: overlay2
@@ -39,3 +40,18 @@ deploy_infrastructure:
     - terraform apply -auto-approve
   only:
     - main
+
+destroy_infrastructure:
+  stage: destroy
+  image:
+    name: hashicorp/terraform:light
+    entrypoint: [""]
+  before_script:
+    - cd IaC
+    - terraform init
+  script:
+    - echo "Składanie IaC..."
+    - terraform destroy -auto-approve
+  only:
+    - main
+  when: manual
