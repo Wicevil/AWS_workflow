@@ -31,7 +31,7 @@ deploy_infrastructure:
     name: hashicorp/terraform:light
     entrypoint: [""]
   before_script:
-    - cd IaC
+    - cd IaaC
     - terraform --version
     - terraform init
   script:
@@ -47,7 +47,7 @@ destroy_infrastructure:
     name: hashicorp/terraform:light
     entrypoint: [""]
   before_script:
-    - cd IaC
+    - cd IaaC
     - terraform init
   script:
     - echo "Składanie IaC..."
