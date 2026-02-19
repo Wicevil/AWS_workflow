@@ -51,7 +51,7 @@
             resultDiv.innerText = "Ładowanie...";
             
             try {
-                const apiUrl = 'http://51.20.133.105:5000/api/info'; 
+                const apiUrl = 'http://${backend_ip}:5000/api/info'; 
                 
                 const response = await fetch(apiUrl);
                 const data = await response.json();

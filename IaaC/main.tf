@@ -117,9 +117,13 @@ resource "aws_s3_bucket_website_configuration" "stronaWWW" {
 resource "aws_s3_object" "index_html_file" {
     bucket = aws_s3_bucket.front_bucket.id
     key = "index.html"
-    source = "../frontend/index.html"
+    content = templatefile("../frontend/index.html", {
+        backend_ip = aws_instance.app_server.public_ip
+    })
     content_type = "text/html"
-    etag = filemd5("../frontend/index.html")
+    etag = md5(templatefile("../frontend/index.html", {
+        backend_ip = aws_instance.app_server.public_ip
+    }))
 }
 
 output "frontend_url" {
@@ -127,4 +131,3 @@ output "frontend_url" {
     value = aws_s3_bucket_website_configuration.stronaWWW.website_endpoint
 }
 
-# zmiana??????????
