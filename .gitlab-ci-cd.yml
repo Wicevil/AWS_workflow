@@ -1,0 +1,41 @@
+image: docker:latest
+
+services:
+  - docker:dind
+
+stages:
+  - build
+  - deploy
+
+variables:
+  DOCKER_DRIVER: overlay2
+  IMAGE_TAG: wicevil/portfolio-backend:latest
+
+build_backend:
+  stage: build
+  script:
+    - echo "Logowanie..."
+    - docker login -u $DOCKER_USERNAME -p $DOCKER_PASSWORD
+    - echo "Budowa obrazu..."
+    - cd backend
+    - docker build -t $IMAGE_TAG .
+    - echo "Przesyłanie do Docker Hub..."
+    - docker push $IMAGE_TAG
+  only:
+    - main
+
+deploy_infrastructure:
+  stage: deploy
+  image:
+    name: hashicorp/terraform:light
+    entrypoint: [""]
+  before_script:
+    - cd IaC
+    - terraform --version
+    - terraform init
+  script:
+    - terraform validate
+    - terraform plan
+    - terraform apply -auto-approve
+  only:
+    main
